@@ -1,0 +1,77 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie erwartet
+title: "[Fehler] "
+labels: ["fehler"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke fürs Melden! Je genauer die Angaben, desto schneller lässt sich der Fehler finden.
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Kurze Beschreibung des Fehlers.
+      placeholder: Beim Export als STEP erscheint „Export fehlgeschlagen“ …
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. STEP-Datei laden
+        2. Vorderseite anklicken
+        3. Vorlage „Wabe angeschnitten“
+        4. „STEP exportieren“
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hast du erwartet?
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Dateityp des Bauteils
+      options:
+        - STEP / STP
+        - 3MF
+        - STL
+        - Beispiel-Platte
+    validations:
+      required: true
+  - type: input
+    id: herkunft
+    attributes:
+      label: Woher stammt die Datei?
+      placeholder: z. B. Fusion 360, Bambu Studio, Printables
+  - type: input
+    id: browser
+    attributes:
+      label: Browser und Gerät
+      placeholder: z. B. Chrome 131 auf Windows 11, Safari auf iPhone 15
+    validations:
+      required: true
+  - type: dropdown
+    id: wo
+    attributes:
+      label: Wo läuft der Planer?
+      options:
+        - GitHub Pages (Browser)
+        - Als App installiert
+        - Lokal (eigener Webserver)
+        - Claude-Artifact
+  - type: textarea
+    id: konsole
+    attributes:
+      label: Meldungen aus der Browser-Konsole
+      description: F12 → Konsole. Rote Meldungen hier einfügen.
+      render: text
+  - type: textarea
+    id: anhang
+    attributes:
+      label: Screenshots, Einstellungsdatei, Bauteil
+      description: Einstellungen über „Einstellungen sichern“ in der Ergebniskarte. Bauteil nur anhängen, wenn du es teilen darfst.

@@ -1,0 +1,27 @@
+name: Idee vorschlagen
+description: Eine neue Funktion oder Verbesserung vorschlagen
+title: "[Idee] "
+labels: ["idee"]
+body:
+  - type: textarea
+    id: wofuer
+    attributes:
+      label: Wofür brauchst du es?
+      description: Beschreibe dein Bauteil oder deinen Anwendungsfall.
+      placeholder: Ich konstruiere Gehäuse für Platinen und möchte …
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Wie stellst du dir die Lösung vor?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: Wie löst du es bisher?
+  - type: textarea
+    id: anhang
+    attributes:
+      label: Skizzen, Beispiele, Screenshots

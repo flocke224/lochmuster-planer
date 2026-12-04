@@ -1,0 +1,27 @@
+{
+  "name": "Lochmuster-Planer",
+  "short_name": "Lochmuster",
+  "description": "Lochmuster in STEP-, 3MF- und STL-Bauteile schneiden – Sechsecke, Kreise, n-Ecke, Voronoi, Randlöcher, Abstand je Kante, 2D-Skizze, exakter STEP-Export.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "lang": "de",
+  "categories": ["productivity", "utilities", "design"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "model/step": [".step", ".stp"],
+        "model/3mf": [".3mf"],
+        "model/stl": [".stl"]
+      }
+    }
+  ]
+}
