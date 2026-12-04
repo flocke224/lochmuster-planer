@@ -19,7 +19,6 @@ Ein kostenloses Web-Tool, mit dem du Sechsecke, Kreise, n-Ecke, Langlöcher oder
 - [Schnellstart](#schnellstart)
 - [Tastenkürzel und Bedienkniffe](#tastenkürzel-und-bedienkniffe)
 - [Technik](#technik)
-- [Auf GitHub Pages veröffentlichen](#auf-github-pages-veröffentlichen)
 - [Datenschutz](#datenschutz)
 - [Grenzen und bekannte Einschränkungen](#grenzen-und-bekannte-einschränkungen)
 - [Fehlerbehebung](#fehlerbehebung)
@@ -252,51 +251,10 @@ python3 -m http.server 8000
 
 Eine Internetverbindung braucht der Planer beim ersten Start für die Bibliotheken. Danach hält der Service Worker sie vor.
 
-## Auf GitHub Pages veröffentlichen
-
-1. Auf GitHub ein neues, öffentliches Repository **`lochmuster-planer`** anlegen.
-2. Alle Dateien dieses Ordners ins Hauptverzeichnis legen – per „Add file → Upload files“ im Browser oder mit Git:
-   ```bash
-   git init
-   git add .
-   git commit -m "Lochmuster-Planer"
-   git branch -M main
-   git remote add origin https://github.com/flocke224/lochmuster-planer.git
-   git push -u origin main
-   ```
-   Wichtig: Die versteckten Dateien `.nojekyll` und den Ordner `.github` mit hochladen. Beim Upload im Browser werden versteckte Dateien unter macOS nur angezeigt, wenn im Finder <kbd>⌘</kbd>+<kbd>Umschalt</kbd>+<kbd>.</kbd> gedrückt ist.
-3. Unter **Settings → Pages** bei „Build and deployment“ als Quelle **Deploy from a branch**, den Branch `main` und den Ordner `/ (root)` wählen und speichern.
-4. Nach ein bis zwei Minuten ist der Planer unter `https://flocke224.github.io/lochmuster-planer/` erreichbar.
-5. Optional unter **About** (Zahnrad rechts auf der Repo-Startseite) die Adresse als Website eintragen und Themen wie `3d-printing`, `cad`, `step`, `3mf`, `pattern`, `honeycomb`, `voronoi` vergeben.
-
-Anderer Repository-Name? Dann in `index.html` die beiden Adressen bei `og:url` und `og:image` anpassen, sonst zeigt die Linkvorschau auf die falsche Seite. Alles andere arbeitet mit relativen Pfaden.
-
-### Aktualisieren
-
-Nach Änderungen an `index.html` in `sw.js` die Versionsnummer hochzählen (`lochmuster-v1` → `lochmuster-v2` usw.), damit installierte Apps und bereits geöffnete Browser die neue Version sicher laden. Und in [CHANGELOG.md](CHANGELOG.md) eintragen, was neu ist.
-
-### Optional: Bibliotheken selbst hosten
-
-Der Planer lädt die WebAssembly-Dateien zuerst von jsDelivr und versucht es sonst im Unterordner `vendor/`. Wer ganz ohne CDN auskommen oder strenge Sicherheitsrichtlinien erfüllen muss, legt dort ab:
-
-```
-vendor/manifold.wasm          aus dem npm-Paket manifold-3d@3.5.5 (rund 0,5 MB)
-vendor/replicad_single.wasm   aus dem npm-Paket replicad-opencascadejs@1.2.1, Ordner dist (rund 23 MB)
-```
-
-```bash
-npm pack manifold-3d@3.5.5 replicad-opencascadejs@1.2.1
-tar -xzf manifold-3d-3.5.5.tgz package/manifold.wasm
-tar -xzf replicad-opencascadejs-1.2.1.tgz package/dist/replicad_single.wasm
-mkdir -p vendor && mv package/manifold.wasm package/dist/replicad_single.wasm vendor/
-```
-
-Die JavaScript-Module kommen weiterhin von jsDelivr; für eine vollständig CDN-freie Version müssten auch sie lokal abgelegt und die Adressen in `index.html` angepasst werden.
-
 ## Datenschutz
 
 - Bauteile, Einstellungen, Vorlagen und Materialien bleiben **auf deinem Gerät**. Es gibt keinen Server, keine Anmeldung, keine Auswertung, keine Cookies.
-- Beim Laden der Seite fragt der Browser die Bibliotheken bei **jsDelivr** und die Schrift bei **Google Fonts** an. Dabei sieht der jeweilige Anbieter wie bei jeder Webseite deine IP-Adresse. Mit dem selbst gehosteten `vendor/`-Ordner und ohne Google Fonts lässt sich das vermeiden.
+- Beim Laden der Seite fragt der Browser die Bibliotheken bei **jsDelivr** und die Schrift bei **Google Fonts** an. Dabei sieht der jeweilige Anbieter wie bei jeder Webseite deine IP-Adresse.
 - GitHub Pages protokolliert Zugriffe auf die Seite nach den [Bedingungen von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Grenzen und bekannte Einschränkungen
