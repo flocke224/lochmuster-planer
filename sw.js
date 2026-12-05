@@ -2,8 +2,8 @@
    - Die Seite selbst kommt zuerst aus dem Netz (damit Updates sofort ankommen), sonst aus dem Speicher.
    - Bibliotheken vom CDN (three.js, Manifold, fflate) werden bei der Installation gespeichert,
      der CAD-Kern OpenCascade (rund 23 MB) beim ersten STEP-Import.
-   Nach Änderungen an index.html die Versionsnummer unten hochzählen (lochmuster-v1 → v2 usw.). */
-const C = 'lochmuster-v1';
+   Nach Änderungen an index.html die Versionsnummer unten hochzählen (lochmuster-v2 → v2 usw.). */
+const C = 'lochmuster-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'icon-maskable.png', 'favicon-32.png'];
 const CDN = 'https://cdn.jsdelivr.net/npm/';
 const LIBS = [

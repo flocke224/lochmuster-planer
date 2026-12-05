@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen am Lochmuster-Planer. Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.2.1] – 2026-12-05
+
+### Geändert
+- **Mindestabstand 0,2 mm** zur Außenkante, zu Bohrungen und für einzelne Kanten. Kleinere Eingaben setzt der Planer auf 0,2 mm und zeigt einen kurzen Hinweis; ältere Einstellungen mit 0 mm werden beim Laden angepasst.
+
 ## [2.2.0] – 2026-12-04
 
 ### Neu

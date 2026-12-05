@@ -250,7 +250,7 @@ kbd{font:600 13px var(--font);background:var(--fill);border-radius:6px;padding:1
       <button type="button" class="btn" id="b-zoom"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="zoomT">Vergrößern</span></button>
     </div>
     <div class="opanel" id="op" hidden><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="op-t">Ursprung</span><button type="button" class="btn" id="op-reset">Zurücksetzen</button></div>
-    <div class="epanel" id="ep" hidden><div><b id="ep-t">Kante</b><small id="ep-s"></small></div><label class="ctl" title="Abstand des Musters zu dieser Kante"><input type="number" id="ep-m" step="0.1" min="0" inputmode="decimal" aria-label="Abstand zur gewählten Kante"><em>mm</em></label><button type="button" class="btn" id="ep-reset">Standard</button><button type="button" class="btn" id="ep-x" aria-label="Auswahl aufheben" title="Auswahl aufheben">✕</button></div>
+    <div class="epanel" id="ep" hidden><div><b id="ep-t">Kante</b><small id="ep-s"></small></div><label class="ctl" title="Abstand des Musters zu dieser Kante"><input type="number" id="ep-m" step="0.1" min="0.2" inputmode="decimal" aria-label="Abstand zur gewählten Kante"><em>mm</em></label><button type="button" class="btn" id="ep-reset">Standard</button><button type="button" class="btn" id="ep-x" aria-label="Auswahl aufheben" title="Auswahl aufheben">✕</button></div>
     <p class="hint3" id="hint">Ebene Fläche anklicken, um das Muster darauf zu legen</p>
     <div class="drop" id="drop" hidden>STEP, 3MF oder STL hier loslassen</div>
     <div class="busy" id="busy" hidden><div class="spin"></div><p id="busy-t">…</p><div class="pbar" id="busy-bar" hidden><i id="busy-b"></i></div></div>
@@ -457,9 +457,9 @@ kbd{font:600 13px var(--font);background:var(--fill);border-radius:6px;padding:1
     </div>
     <dl class="gdl">
       <dt>Löcher an der Außenkante</dt><dd><b>Nur ganze</b> setzt nur Löcher, die vollständig mit Abstand in die Fläche passen. <b>Anschneiden</b> schneidet die Randlöcher genau an der Abstandslinie ab.</dd>
-      <dt>Abstand zur Außenkante</dt><dd>Umlaufend für die ganze Außenkontur. Einzelne Kanten kannst du unter „Kanten einzeln“ abweichend einstellen.</dd>
+      <dt>Abstand zur Außenkante</dt><dd>Umlaufend für die ganze Außenkontur, mindestens 0,2 mm. Einzelne Kanten kannst du unter „Kanten einzeln“ abweichend einstellen.</dd>
       <dt>Vorhandene Bohrungen und Ausschnitte</dt><dd><b>Aussparen</b> hält Löcher komplett mit Abstand fern. <b>Anschneiden</b> schneidet sie am Abstand um die Bohrung ab. <b>Ignorieren</b> lässt das Muster darüber hinweglaufen; Löcher, die ganz in einer Bohrung liegen, fallen weg.</dd>
-      <dt>Abstand zu Bohrungen</dt><dd>Umlaufend um jede vorhandene Bohrung und jeden Ausschnitt.</dd>
+      <dt>Abstand zu Bohrungen</dt><dd>Umlaufend um jede vorhandene Bohrung und jeden Ausschnitt, mindestens 0,2 mm.</dd>
       <dt>Mindestgröße angeschnittener Löcher</dt><dd>Wie groß ein angeschnittenes Stück im Verhältnis zum ganzen Loch mindestens sein muss. 30 % heißt: Splitter unter knapp einem Drittel fallen weg.</dd>
     </dl>
     <p class="gnote">Würde ein angeschnittenes Loch eine Bohrung komplett umschließen, bliebe ein loser Ring übrig. Solche Löcher lässt der Planer weg und sagt es dir in der Ergebniskarte.</p>
@@ -476,7 +476,7 @@ kbd{font:600 13px var(--font);background:var(--fill);border-radius:6px;padding:1
       <li>Unten links in der Ansicht den <b>Abstand</b> eintragen. Bei mehreren Kanten gilt er für alle gewählten. <b>Standard</b> setzt sie zurück auf den umlaufenden Wert, ✕ hebt die Auswahl auf.</li>
     </ol>
     <h3>Liste „Kanten einzeln“</h3>
-    <p>Die Gruppe „Kanten einzeln“ in den Einstellungen ist eingeklappt; ihre Überschrift zeigt, wie viele Kanten die Fläche hat und wie viele davon einen eigenen Abstand haben. Aufgeklappt stehen dort alle Kanten mit Nummer, Art, Lage und Maß und einem eigenen Feld. Ein leeres Feld heißt: umlaufender Abstand – der steht grau als Platzhalter darin.</p>
+    <p>Die Gruppe „Kanten einzeln“ in den Einstellungen ist eingeklappt; ihre Überschrift zeigt, wie viele Kanten die Fläche hat und wie viele davon einen eigenen Abstand haben. Aufgeklappt stehen dort alle Kanten mit Nummer, Art, Lage und Maß und einem eigenen Feld. Ein leeres Feld heißt: umlaufender Abstand – der steht grau als Platzhalter darin. Wie überall gilt mindestens 0,2 mm; kleinere Werte setzt der Planer auf 0,2 mm.</p>
     <p>Klickst du in ein Feld, wird genau diese Kante in der Ansicht und in der kleinen Vorschau oben rechts <b>rot</b> markiert, und die Zeile bekommt einen roten Rand. So siehst du immer, welche Kante du gerade änderst. Beim Fahren mit der Maus über eine Zeile leuchtet die Kante orange auf, ein Klick auf den Namen wählt sie aus.</p>
     <h3>Wie Kanten erkannt werden</h3>
     <dl class="gdl">
@@ -892,9 +892,10 @@ const DEF={type:'hex',size:8,h:12,len:16,n:5,web:1.6,radius:0,srot:0,relax:2,see
   edgeMode:'whole',margin:3,holeMode:'whole',hmargin:3,minFrac:30,region:'face',rw:60,rh:40,rd:50,rx:0,ry:0,grad:'none',gA:40,gB:100,gang:0,depthMode:'wall',depth:1.5,mat:'pla',nozzle:0.4};
 const PATKEYS=Object.keys(DEF).filter(k=>!['depthMode','depth','mat','nozzle'].includes(k));
 const FLD={size:[0.5,40,0.1,'mm'],h:[0.5,60,0.1,'mm'],len:[1,80,0.5,'mm'],n:[3,12,1,''],web:[0.2,15,0.1,'mm'],radius:[0,8,0.1,'mm'],srot:[-180,180,1,'°'],relax:[0,6,1,'×'],
-  rot:[-90,90,1,'°'],ox:[-30,30,0.1,'mm'],oy:[-30,30,0.1,'mm'],r0:[0,150,0.5,'mm'],margin:[0,30,0.1,'mm'],hmargin:[0,30,0.1,'mm'],minFrac:[0,100,1,'%'],
+  rot:[-90,90,1,'°'],ox:[-30,30,0.1,'mm'],oy:[-30,30,0.1,'mm'],r0:[0,150,0.5,'mm'],margin:[0.2,30,0.1,'mm'],hmargin:[0.2,30,0.1,'mm'],minFrac:[0,100,1,'%'],
   rw:[2,300,0.5,'mm'],rh:[2,300,0.5,'mm'],rd:[2,300,0.5,'mm'],rx:[-150,150,0.5,'mm'],ry:[-150,150,0.5,'mm'],gA:[5,200,1,'%'],gB:[5,200,1,'%'],gang:[-180,180,1,'°'],depth:[0.1,40,0.1,'mm'],nozzle:[0.1,1.2,0.05,'mm']};
-const MINV={size:0.3,h:0.3,len:0.3,n:3,web:0.1,radius:0,relax:0,margin:0,hmargin:0,minFrac:0,r0:0,rw:0.5,rh:0.5,rd:0.5,gA:1,gB:1,depth:0.05,nozzle:0.05};
+const MINM=0.2;
+const MINV={size:0.3,h:0.3,len:0.3,n:3,web:0.1,radius:0,relax:0,margin:0.2,hmargin:0.2,minFrac:0,r0:0,rw:0.5,rh:0.5,rd:0.5,gA:1,gB:1,depth:0.05,nozzle:0.05};
 const MAXV={n:12,relax:8,minFrac:100};
 const MATS=[['pla','PLA',1.24],['petg','PETG',1.27],['abs','ABS',1.04],['asa','ASA',1.07],['pa','PA / Nylon',1.14],['tpu','TPU',1.21],['pc','PC',1.20],['resin','Resin',1.15],['acryl','Acryl (PMMA)',1.19],['holz','Sperrholz',0.6],['alu','Aluminium',2.70],['stahl','Stahl',7.85],['edel','Edelstahl',7.90],['messing','Messing',8.50]];
 const CK='lochmuster.mat';let CMATS=[];try{const a=JSON.parse(localStorage.getItem(CK)||'[]');if(Array.isArray(a))CMATS=a.filter(m=>Array.isArray(m)&&typeof m[0]==='string'&&typeof m[1]==='string'&&Number.isFinite(m[2])&&m[2]>0);}catch(e){}
@@ -912,7 +913,7 @@ let hist=[],fut=[],hT=0;
 const snap=()=>JSON.stringify({P,rm:[...S.removed],em:[...S.edgeM]});
 function commitHist(){const j=snap();if(hist[hist.length-1]!==j){hist.push(j);fut=[];if(hist.length>120)hist.shift();}syncUndo();}
 const queueHist=()=>{clearTimeout(hT);hT=setTimeout(commitHist,350);};
-function restore(j){const o=JSON.parse(j);P=sanitize(o.P);S.removed=new Set(o.rm||[]);S.edgeM=new Map(o.em||[]);renderForm();update(false);}
+function restore(j){const o=JSON.parse(j);P=sanitize(o.P);S.removed=new Set(o.rm||[]);S.edgeM=new Map((o.em||[]).map(([k,v])=>[k,Math.max(MINM,+v||MINM)]));renderForm();update(false);}
 function undo(){clearTimeout(hT);commitHist();if(hist.length<2)return;fut.push(hist.pop());restore(hist[hist.length-1]);syncUndo();}
 function redo(){if(!fut.length)return;const j=fut.pop();hist.push(j);restore(j);syncUndo();}
 function syncUndo(){$('#undo').disabled=hist.length<2;$('#redo').disabled=!fut.length;}
@@ -1577,7 +1578,7 @@ form.addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;
 form.addEventListener('dblclick',e=>{const el=e.target;if(el.type!=='range'||!el.dataset.k)return;const k=el.dataset.k;if(!(k in DEF))return;
   P[k]=DEF[k];el.value=clamp(P[k],+el.min,+el.max);const num=form.querySelector('input[type=number][data-k="'+k+'"]');if(num)num.value=P[k];
   update();const lb=el.closest('.li')?.querySelector('label');flash((lb?lb.childNodes[0].textContent.trim():'Wert')+' zurückgesetzt auf '+nfa(DEF[k],2)+(FLD[k][3]?' '+FLD[k][3]:''));});
-form.addEventListener('change',e=>{const el=e.target;if(el.dataset.tog){P[el.dataset.tog]=el.checked;renderForm();update();}
+form.addEventListener('change',e=>{const el=e.target;if(el.type==='number'&&el.dataset.k&&(el.dataset.k in P)){const k=el.dataset.k,v=parseFloat(el.value);if(Number.isFinite(v)&&v!==P[k]){el.value=P[k];if((k==='margin'||k==='hmargin')&&v<MINM)flash('Abstand mindestens '+nfa(MINM,1)+' mm');}else if(!Number.isFinite(v))el.value=P[k];}if(el.dataset.tog){P[el.dataset.tog]=el.checked;renderForm();update();}
   else if(el.dataset.sel){P[el.dataset.sel]=el.dataset.sel==='originIdx'?+el.value:el.value;update();}
   else if(el.dataset.k&&el.type==='number')el.value=P[el.dataset.k];});
 form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -1676,12 +1677,12 @@ function setEdgeHover(id,fromSk){if(id===S.hoverE)return;S.hoverE=id;setFat(egHo
   $$('#p-edges .er').forEach(r=>r.classList.toggle('hv',+r.dataset.e===id));}
 function pickEdge(id,add){if(id<0){if(!add)S.selE.clear();}else if(add){if(S.selE.has(id))S.selE.delete(id);else S.selE.add(id);}else{if(S.selE.size===1&&S.selE.has(id))S.selE.clear();else{S.selE.clear();S.selE.add(id);}}
   drawEdgeSel();renderSketch();syncEdges(true);if(S.selE.size){setTimeout(()=>{const m=$('#ep-m');if(m&&!m.closest('[hidden]')&&!matchMedia('(pointer:coarse)').matches)m.focus({preventScroll:true});},0);}}
-function setEdgeM(ids,v){for(const id of ids){if(v==null||v==='')S.edgeM.delete(id);else S.edgeM.set(id,Math.max(0,v));}update();drawEdgeSel();}
+function setEdgeM(ids,v){for(const id of ids){if(v==null||v==='')S.edgeM.delete(id);else S.edgeM.set(id,Math.max(MINM,v));}update();drawEdgeSel();}
 function edgeSummary(){const f=S.face;$('#edgeSum').textContent=!f||!f.edges?'Erst eine Fläche wählen':f.edges.length+' Kanten'+(S.edgeM.size?' · '+S.edgeM.size+' mit eigenem Abstand':' · alle umlaufend');}
 function renderEdges(){const f=S.face,box=$('#p-edges');edgeSummary();
   if(!f||!f.edges){box.innerHTML='<div class="li"><span>Noch keine Fläche gewählt<small>Erst eine Fläche anklicken, dann erscheinen hier ihre Kanten</small></span></div>';return;}
   box.innerHTML=`<div class="li"><span>${f.edges.length} Kanten erkannt<small>${S.edgeM.size?S.edgeM.size+' mit eigenem Abstand':'Alle mit umlaufendem Abstand'}</small></span><span class="ctl2"><button type="button" class="btn" id="e-pick">In der Ansicht wählen</button>${S.edgeM.size?'<button type="button" class="btn red" id="e-reset">Alle zurücksetzen</button>':''}</span></div>`+
-    f.edges.map(e=>`<div class="li er${S.selE.has(e.id)?' on':''}${S.edgeM.has(e.id)?' ov':''}${S.focusE===e.id?' fx':''}" data-e="${e.id}"><span><span class="no">${e.id+1}</span>${esc(e.name)}<small>${esc(e.det)}</small></span><span class="ctl"><input type="number" data-edge="${e.id}" step="0.1" min="0" inputmode="decimal" placeholder="${nfa(edgeDefault(e),2)}" value="${S.edgeM.has(e.id)?S.edgeM.get(e.id):''}" aria-label="Abstand zu Kante ${e.id+1}"><em>mm</em></span></div>`).join('');}
+    f.edges.map(e=>`<div class="li er${S.selE.has(e.id)?' on':''}${S.edgeM.has(e.id)?' ov':''}${S.focusE===e.id?' fx':''}" data-e="${e.id}"><span><span class="no">${e.id+1}</span>${esc(e.name)}<small>${esc(e.det)}</small></span><span class="ctl"><input type="number" data-edge="${e.id}" step="0.1" min="0.2" inputmode="decimal" placeholder="${nfa(edgeDefault(e),2)}" value="${S.edgeM.has(e.id)?S.edgeM.get(e.id):''}" aria-label="Abstand zu Kante ${e.id+1}"><em>mm</em></span></div>`).join('');}
 function syncEdges(force){const f=S.face;edgeSummary();
   $$('#p-edges input[data-edge]').forEach(i=>{const id=+i.dataset.edge,e=f&&f.edges[id];if(!e)return;i.placeholder=nfa(edgeDefault(e),2);if(document.activeElement!==i)i.value=S.edgeM.has(id)?S.edgeM.get(id):'';i.closest('.er').classList.toggle('ov',S.edgeM.has(id));i.closest('.er').classList.toggle('on',S.selE.has(id));});
   const ep=$('#ep'),show=S.pick==='edges'&&f&&S.selE.size>0;ep.hidden=!show;if(!show)return;
@@ -1700,6 +1701,9 @@ function setFocusE(id){clearTimeout(fT);if(id===S.focusE)return;S.focusE=id;
   $$('#p-edges .er').forEach(r=>r.classList.toggle('fx',+r.dataset.e===id));setFat(egFoc,id>=0&&S.face?[id]:[]);
   if(id>=0&&figR<.3){miniForce=true;miniUpd();}else if(id<0&&miniForce){miniForce=false;miniUpd();}
   renderSketch();}
+function fixEdgeIn(i){const v=parseFloat(i.value);if(Number.isFinite(v)&&v<MINM){i.value=MINM;flash('Abstand mindestens '+nfa(MINM,1)+' mm');}}
+$('#p-edges').addEventListener('change',e=>{const i=e.target.closest('input[data-edge]');if(i)fixEdgeIn(i);});
+$('#ep').addEventListener('change',e=>{if(e.target.id==='ep-m')fixEdgeIn(e.target);});
 $('#p-edges').addEventListener('focusin',e=>{const i=e.target.closest('input[data-edge]');if(i)setFocusE(+i.dataset.edge);});
 $('#p-edges').addEventListener('focusout',()=>{clearTimeout(fT);fT=setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest('#p-edges input[data-edge]'))setFocusE(-1);},120);});
 $('#p-edges').addEventListener('pointerover',e=>{const r=e.target.closest('.er');setEdgeHover(r?+r.dataset.e:-1);});
